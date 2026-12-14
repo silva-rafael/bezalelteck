@@ -1020,7 +1020,7 @@
           <li><a href="#portfolio">Portfólio & Demos</a></li>
           <li><a href="#engenharia">Tecnologia</a></li>
           <li><a href="#como-funciona">Como Funciona</a></li>
-          <li><a href="#" onclick="openCloudflareModal(event)">Deploy Cloudflare AI</a></li>
+
         </ul>
       </nav>
 
@@ -1546,22 +1546,7 @@ Conduza o visitante por um funil de 4 etapas de forma cordial, objetiva e persua
   }
 }`;
 
-      const modalContent = document.getElementById("modalContent");
-      modalContent.innerHTML = `
-        <div class="section-badge">Cloudflare Pages + Workers AI</div>
-        <h2 style="font-size: 1.5rem; margin-bottom: 10px;">Backend Serverless do Funil de Vendas</h2>
-        <p style="color: var(--text-secondary); font-size: 0.92rem;">
-          Ao hospedar este site na <strong>Cloudflare Pages</strong>, basta salvar o código abaixo em <code>functions/api/chat.js</code> e adicionar o binding <code>AI</code> nas configurações do projeto.
-        </p>
-        <div class="code-block" id="workerCodeBlock">${escapeHtml(workerCode)}</div>
-        <div style="margin-top: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
-          <span style="font-size: 0.82rem; color: var(--status-success);">✓ Modelo: @cf/meta/llama-3.1-8b-instruct</span>
-          <button class="btn btn-gold btn-sm" onclick="copyWorkerCode(this)">
-            <i data-lucide="copy" size="16"></i>
-            Copiar Código Cloudflare
-          </button>
-        </div>
-      `;
+
 
       showModal();
       lucide.createIcons();
