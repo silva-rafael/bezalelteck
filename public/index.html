@@ -1,0 +1,1866 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APEX DIGITAL | Engenharia de Sistemas Web, PWA & Automação Comercial</title>
+  <meta name="description" content="Desenvolvemos sistemas web ultra-rápidos, aplicativos instaláveis (PWA), painéis administrativos e checkout PIX sem taxas de plataforma.">
+  <meta property="og:title" content="APEX DIGITAL | Sistemas Web & PWA de Alta Performance">
+  <meta property="og:description" content="Transforme seu negócio com plataformas sob medida, agendamento inteligente, delivery e PIX integrado.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#050B14">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM: LUXURY TECH (DEEP NAVY & METALLIC GOLD)
+       ========================================================================== */
+    :root {
+      --bg-primary: #050B14;
+      --bg-secondary: #0A1628;
+      --bg-card: rgba(15, 29, 54, 0.72);
+      --bg-card-hover: rgba(20, 38, 70, 0.88);
+      --gold-primary: #D4AF37;
+      --gold-light: #F3E5AB;
+      --gold-dark: #AA8220;
+      --gold-gradient: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 50%, #AA8220 100%);
+      --gold-border: rgba(212, 175, 55, 0.25);
+      --gold-border-strong: rgba(212, 175, 55, 0.55);
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --status-success: #10B981;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-gold: 0 10px 30px -10px rgba(212, 175, 55, 0.28);
+      --shadow-card: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(212, 175, 55, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 85% 40%, rgba(15, 42, 85, 0.45) 0%, transparent 50%),
+        radial-gradient(circle at 50% 85%, rgba(212, 175, 55, 0.04) 0%, transparent 45%);
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ==========================================================================
+       UTILITIES & BUTTONS
+       ========================================================================== */
+    .text-gold-gradient {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-gold {
+      background: var(--gold-gradient);
+      color: #050B14;
+      font-weight: 700;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 35px -8px rgba(212, 175, 55, 0.45);
+      filter: brightness(1.06);
+    }
+
+    .btn-outline {
+      background: rgba(15, 29, 54, 0.5);
+      color: var(--text-primary);
+      border: 1px solid var(--gold-border-strong);
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.12);
+      border-color: var(--gold-primary);
+      transform: translateY(-2px);
+    }
+
+    .btn-sm {
+      padding: 10px 18px;
+      font-size: 0.875rem;
+    }
+
+    .section-padding {
+      padding: 100px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 64px;
+    }
+
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.05rem;
+    }
+
+    /* Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       1. HEADER FIXO (GLASSMORPHISM)
+       ========================================================================== */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 900;
+      background: rgba(5, 11, 20, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      transition: var(--transition);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--gold-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #050B14;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-light);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold-gradient);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: transparent;
+      color: var(--text-primary);
+      padding: 8px;
+    }
+
+    /* ==========================================================================
+       2. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: 165px 0 90px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(212, 175, 55, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse at center, black 35%, transparent 78%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-headline {
+      font-size: clamp(2.4rem, 5.2vw, 4.1rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      color: var(--text-primary);
+    }
+
+    .hero-subheadline {
+      font-size: clamp(1.05rem, 2vw, 1.22rem);
+      color: var(--text-secondary);
+      max-width: 720px;
+      margin: 0 auto 40px;
+      line-height: 1.65;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 64px;
+    }
+
+    .authority-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      backdrop-filter: blur(12px);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .authority-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .authority-item i {
+      color: var(--gold-primary);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       3. VITRINE INTERATIVA DE PORTFÓLIO (MOCKUPS + DEMOS AO VIVO)
+       ========================================================================== */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      backdrop-filter: blur(12px);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-card);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold-border-strong);
+      background: var(--bg-card-hover);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 25px rgba(212, 175, 55, 0.12);
+    }
+
+    /* Mockup Visual Frame (Desktop + Mobile Preview) */
+    .mockup-stage {
+      position: relative;
+      height: 250px;
+      background: linear-gradient(145deg, #071122 0%, #0E203E 100%);
+      padding: 24px 24px 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .browser-mockup {
+      width: 86%;
+      height: 205px;
+      background: #0A1628;
+      border-radius: 10px 10px 0 0;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-bottom: none;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.4s ease;
+    }
+
+    .project-card:hover .browser-mockup {
+      transform: translateY(-4px);
+    }
+
+    .browser-topbar {
+      height: 26px;
+      background: rgba(5, 11, 20, 0.9);
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .browser-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .dot-red { background: #EF4444; }
+    .dot-yellow { background: #F59E0B; }
+    .dot-green { background: #10B981; }
+
+    .browser-url {
+      margin-left: 8px;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 2px 10px;
+      border-radius: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+    }
+
+    .browser-screen {
+      flex: 1;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    /* Phone Mockup Overlay */
+    .phone-mockup {
+      position: absolute;
+      right: 22px;
+      bottom: 0;
+      width: 92px;
+      height: 165px;
+      background: #050B14;
+      border: 2px solid var(--gold-primary);
+      border-bottom: none;
+      border-radius: 14px 14px 0 0;
+      box-shadow: -10px 10px 25px rgba(0, 0, 0, 0.75);
+      padding: 8px 6px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.4s ease;
+    }
+
+    .project-card:hover .phone-mockup {
+      transform: translateY(-8px);
+    }
+
+    .phone-notch {
+      width: 32px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      margin: 0 auto 4px;
+    }
+
+    .project-body {
+      padding: 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-niche {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-primary);
+      margin-bottom: 8px;
+    }
+
+    .project-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tag-pill {
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      color: var(--gold-light);
+    }
+
+    .project-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       4. DIFERENCIAIS DA ENGENHARIA
+       ========================================================================== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      backdrop-filter: blur(12px);
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold-primary);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-primary);
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+
+    .feature-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       5. COMO FUNCIONA & ARQUITETURA CLOUDFLARE
+       ========================================================================== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .step-card {
+      background: rgba(10, 22, 40, 0.65);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      position: relative;
+    }
+
+    .step-number {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1;
+      margin-bottom: 16px;
+    }
+
+    .step-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      margin-top: 80px;
+      background: linear-gradient(135deg, rgba(15, 29, 54, 0.92) 0%, rgba(5, 11, 20, 0.98) 100%);
+      border: 1px solid var(--gold-border-strong);
+      border-radius: var(--radius-lg);
+      padding: 56px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.4rem);
+      margin-bottom: 16px;
+    }
+
+    .cta-banner p {
+      color: var(--text-secondary);
+      max-width: 620px;
+      margin: 0 auto 32px;
+      font-size: 1.05rem;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .footer {
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+      background: #03070E;
+      padding: 48px 0 32px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    /* ==========================================================================
+       MODAL DE DETALHES TÉCNICOS & CÓDIGO CLOUDFLARE
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 14, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 1100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-box {
+      background: #0A1628;
+      border: 1px solid var(--gold-border-strong);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 660px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 32px;
+      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .modal-close:hover {
+      background: rgba(212, 175, 55, 0.2);
+      color: var(--gold-primary);
+    }
+
+    .modal-feature-list {
+      list-style: none;
+      margin: 20px 0 28px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .modal-feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .modal-feature-list i {
+      color: var(--status-success);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .code-block {
+      background: #040911;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 10px;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: #E2E8F0;
+      overflow-x: auto;
+      white-space: pre;
+      max-height: 300px;
+      margin-top: 12px;
+    }
+
+    /* ==========================================================================
+       WIDGET DE ASSISTENTE VIRTUAL IA (FUNIL DE VENDAS CLOUDFLARE AI)
+       ========================================================================== */
+    .ai-launcher {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 990;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--gold-gradient);
+      color: #050B14;
+      padding: 14px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 12px 32px rgba(212, 175, 55, 0.42);
+      transition: var(--transition);
+    }
+
+    .ai-launcher:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 16px 40px rgba(212, 175, 55, 0.55);
+    }
+
+    .online-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--status-success);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulseGreen 2s infinite;
+    }
+
+    @keyframes pulseGreen {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .ai-chat-window {
+      position: fixed;
+      bottom: 92px;
+      right: 24px;
+      width: 400px;
+      max-width: calc(100vw - 32px);
+      height: 580px;
+      max-height: calc(100vh - 120px);
+      background: #07101F;
+      border: 1px solid var(--gold-border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      z-index: 995;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUpChat 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .ai-chat-window.open {
+      display: flex;
+    }
+
+    @keyframes slideUpChat {
+      from { opacity: 0; transform: translateY(20px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .chat-header {
+      background: linear-gradient(135deg, #0D1D36 0%, #050B14 100%);
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chat-agent-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chat-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--gold-gradient);
+      color: #050B14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+
+    .chat-messages {
+      flex: 1;
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      background-image: radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.04), transparent 60%);
+    }
+
+    .msg {
+      max-width: 86%;
+      padding: 12px 15px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+
+    .msg-bot {
+      align-self: flex-start;
+      background: rgba(15, 29, 54, 0.9);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      color: var(--text-primary);
+      border-bottom-left-radius: 4px;
+    }
+
+    .msg-user {
+      align-self: flex-end;
+      background: var(--gold-gradient);
+      color: #050B14;
+      font-weight: 600;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-bot a {
+      color: var(--gold-light);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+
+    .chat-quick-replies {
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: rgba(5, 11, 20, 0.6);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .quick-btn {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-light);
+      transition: var(--transition);
+    }
+
+    .quick-btn:hover {
+      background: var(--gold-primary);
+      color: #050B14;
+    }
+
+    .chat-input-area {
+      padding: 12px 16px;
+      background: #050B14;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      display: flex;
+      gap: 10px;
+    }
+
+    .chat-input {
+      flex: 1;
+      background: rgba(15, 29, 54, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: var(--text-primary);
+      font-size: 0.9rem;
+    }
+
+    .chat-input:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+    }
+
+    .chat-send-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--gold-gradient);
+      color: #050B14;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .typing-indicator {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px 8px;
+    }
+    .typing-indicator span {
+      width: 6px;
+      height: 6px;
+      background: var(--gold-primary);
+      border-radius: 50%;
+      animation: bounceTyping 1.4s infinite ease-in-out both;
+    }
+    .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+    .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+    @keyframes bounceTyping {
+      0%, 80%, 100% { transform: scale(0); }
+      40% { transform: scale(1); }
+    }
+
+    /* ==========================================================================
+       RESPONSIVIDADE
+       ========================================================================== */
+    @media (max-width: 1024px) {
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .authority-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .header-cta { display: none; }
+      .mobile-menu-btn { display: block; }
+      .features-grid, .steps-grid, .authority-bar { grid-template-columns: 1fr; }
+      .project-actions { grid-template-columns: 1fr; }
+      .hero { padding: 130px 0 60px; }
+      .section-padding { padding: 70px 0; }
+      .ai-launcher span.launcher-text { display: none; }
+      .ai-launcher { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. HEADER FIXO
+       ======================================================================== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <div class="brand-icon">
+          <i data-lucide="cpu" size="22"></i>
+        </div>
+        <span>APEX <span class="text-gold-gradient">DIGITAL</span></span>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#portfolio">Portfólio & Demos</a></li>
+          <li><a href="#engenharia">Tecnologia</a></li>
+          <li><a href="#como-funciona">Como Funciona</a></li>
+          <li><a href="#" onclick="openCloudflareModal(event)">Deploy Cloudflare AI</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-cta">
+        <button class="btn btn-gold btn-sm" onclick="openAiChat()">
+          <i data-lucide="sparkles" size="16"></i>
+          Simular Projeto com IA
+        </button>
+      </div>
+
+      <button class="mobile-menu-btn" onclick="openAiChat()" aria-label="Abrir Consultor IA">
+        <i data-lucide="message-square-code" size="26" color="#D4AF37"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. HERO SECTION
+       ======================================================================== -->
+  <section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="container hero-content">
+      <div class="section-badge">
+        <i data-lucide="zap" size="14"></i>
+        Arquitetura Web de Alta Performance • PWA & Sistemas Sob Medida
+      </div>
+
+      <h1 class="hero-headline">
+        Transformamos seu Negócio com <span class="text-gold-gradient">Sistemas Web Rápidos, Instaláveis</span> e Prontos para Vender.
+      </h1>
+
+      <p class="hero-subheadline">
+        Desenvolvemos plataformas completas com catálogo digital, agendamento inteligente, painel administrativo em tempo real, pagamento PIX integrado e zero taxas de plataforma.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn btn-gold" onclick="openAiChat()">
+          <i data-lucide="bot" size="20"></i>
+          Falar com Consultor IA Agora
+        </button>
+        <a href="#portfolio" class="btn btn-outline">
+          <i data-lucide="play-circle" size="20"></i>
+          Testar Sistemas ao Vivo
+        </a>
+      </div>
+
+      <div class="authority-bar reveal">
+        <div class="authority-item">
+          <i data-lucide="smartphone" size="20"></i>
+          <span>100% Responsivo</span>
+        </div>
+        <div class="authority-item">
+          <i data-lucide="download-cloud" size="20"></i>
+          <span>Tecnologia PWA (App)</span>
+        </div>
+        <div class="authority-item">
+          <i data-lucide="database" size="20"></i>
+          <span>Banco em Tempo Real</span>
+        </div>
+        <div class="authority-item">
+          <i data-lucide="shield-check" size="20"></i>
+          <span>Edge Network Cloudflare</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. VITRINE INTERATIVA DE PORTFÓLIO (SISTEMAS AO VIVO)
+       ======================================================================== -->
+  <section id="portfolio" class="section-padding">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-badge">
+          <i data-lucide="layers" size="14"></i>
+          Sistemas em Produção
+        </div>
+        <h2 class="section-title">Teste Nossas Plataformas <span class="text-gold-gradient">Ao Vivo</span></h2>
+        <p class="section-subtitle">
+          Explore os sistemas reais desenvolvidos com nossa arquitetura proprietária. Rápidos, intuitivos e projetados para máxima conversão no celular e no computador.
+        </p>
+      </div>
+
+      <div class="portfolio-grid" id="portfolioGrid">
+        <!-- Renderizado dinamicamente via JS a partir de AGENCY_CONFIG -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. DIFERENCIAIS DA NOSSA ENGENHARIA
+       ======================================================================== -->
+  <section id="engenharia" class="section-padding" style="background: rgba(5, 11, 20, 0.5);">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-badge">
+          <i data-lucide="cpu" size="14"></i>
+          Padrão Técnico Superior
+        </div>
+        <h2 class="section-title">Por que Nossa Engenharia <span class="text-gold-gradient">Vende Mais?</span></h2>
+        <p class="section-subtitle">
+          Eliminamos plataformas lentas e mensalidades abusivas sobre suas vendas. Você é dono da sua tecnologia.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i data-lucide="smartphone" size="26"></i></div>
+          <h3>PWA (Progressive Web App)</h3>
+          <p>Seu cliente instala o sistema direto na tela inicial do celular (Android ou iOS) com ícone próprio, sem precisar baixar na App Store ou Google Play.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i data-lucide="sliders" size="26"></i></div>
+          <h3>Painel Administrativo Completo</h3>
+          <p>Gerencie produtos, preços, pedidos, horários de agendamento, status da loja e relatórios financeiros em tempo real pelo celular ou PC.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i data-lucide="qr-code" size="26"></i></div>
+          <h3>Checkout & PIX Integrado</h3>
+          <p>Receba pagamentos instantâneos com geração automática de código Copia e Cola e QR Code, sem intermediários cobrando comissões por pedido.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i data-lucide="zap" size="26"></i></div>
+          <h3>Velocidade Extrema (Edge)</h3>
+          <p>Código limpo e otimizado hospedado na rede global da Cloudflare, garantindo carregamento instantâneo mesmo em conexões 4G instáveis.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i data-lucide="database" size="26"></i></div>
+          <h3>Banco de Dados Escalável</h3>
+          <p>Infraestrutura robusta em nuvem (Supabase) com sincronização em tempo real, segurança empresarial e backups automáticos.</p>
+        </div>
+
+        <div class="feature-card reveal">
+          <div class="feature-icon"><i data-lucide="palette" size="26"></i></div>
+          <h3>Customização Total da Marca</h3>
+          <p>Design exclusivo adaptado à identidade visual, logotipo, cores e regras de negócio específicas da sua empresa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. COMO FUNCIONA & CHAMADA PARA FUNIL IA
+       ======================================================================== -->
+  <section id="como-funciona" class="section-padding">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-badge">
+          <i data-lucide="git-merge" size="14"></i>
+          Processo Ágil
+        </div>
+        <h2 class="section-title">Do Diagnóstico ao Sistema <span class="text-gold-gradient">No Ar</span></h2>
+        <p class="section-subtitle">
+          Um fluxo transparente e acelerado por Inteligência Artificial para colocar sua operação digital rodando em tempo recorde.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card reveal">
+          <div class="step-number">01</div>
+          <h3>Diagnóstico com IA</h3>
+          <p>Converse com nosso consultor virtual agora mesmo para identificar o modelo ideal para o seu segmento.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-number">02</div>
+          <h3>Escopo & Identidade</h3>
+          <p>Definimos os módulos necessários (Delivery, Agendamento, Catálogo, PIX) e aplicamos a marca da sua empresa.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-number">03</div>
+          <h3>Engenharia & Testes</h3>
+          <p>Configuramos o banco de dados, painel administrativo e realizamos testes rigorosos de velocidade e conversão.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-number">04</div>
+          <h3>Deploy Global</h3>
+          <p>Publicamos seu sistema na infraestrutura Cloudflare com domínio próprio e certificado SSL ativo.</p>
+        </div>
+      </div>
+
+      <div class="cta-banner reveal">
+        <h2>Pronto para Elevar o Nível Digital da Sua Empresa?</h2>
+        <p>
+          Inicie uma simulação gratuita com nossa Inteligência Artificial, teste os sistemas do seu nicho e receba uma proposta técnica personalizada em 2 minutos.
+        </p>
+        <button class="btn btn-gold" onclick="openAiChat()">
+          <i data-lucide="sparkles" size="20"></i>
+          Iniciar Atendimento Inteligente
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand" style="font-size: 1.1rem;">
+        <div class="brand-icon" style="width: 32px; height: 32px;">
+          <i data-lucide="cpu" size="18"></i>
+        </div>
+        <span>APEX <span class="text-gold-gradient">DIGITAL</span></span>
+      </div>
+      <div>
+        © 2026 Apex Digital Engenharia Web. Arquitetura PWA & Cloudflare Edge.
+      </div>
+      <div>
+        <button class="btn btn-outline btn-sm" onclick="openCloudflareModal(event)">
+          <i data-lucide="code-2" size="15"></i>
+          Ver Código Cloudflare Worker AI
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL DE DETALHES TÉCNICOS / CLOUDFLARE CODE
+       ======================================================================== -->
+  <div class="modal-backdrop" id="systemModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()" aria-label="Fechar modal">
+        <i data-lucide="x" size="20"></i>
+      </button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       WIDGET FLUTUANTE: CONSULTOR VIRTUAL IA (FUNIL DE VENDAS)
+       ======================================================================== -->
+  <button class="ai-launcher" onclick="toggleAiChat()" aria-label="Abrir Consultor IA">
+    <span class="online-dot"></span>
+    <i data-lucide="bot" size="22"></i>
+    <span class="launcher-text">Consultor de Projetos IA</span>
+  </button>
+
+  <div class="ai-chat-window" id="aiChatWindow">
+    <div class="chat-header">
+      <div class="chat-agent-info">
+        <div class="chat-avatar">
+          <i data-lucide="sparkles" size="20"></i>
+        </div>
+        <div>
+          <div style="font-weight: 700; font-size: 0.95rem; color: #F8FAFC;">Consultor Apex IA</div>
+          <div style="font-size: 0.75rem; color: #10B981; display: flex; align-items: center; gap: 5px;">
+            <span style="width: 7px; height: 7px; background: #10B981; border-radius: 50%; display: inline-block;"></span>
+            Online • Cloudflare Workers AI
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; gap: 6px;">
+        <button onclick="resetChatFunnel()" title="Reiniciar conversa" style="background: transparent; color: #94A3B8; padding: 6px;">
+          <i data-lucide="rotate-ccw" size="18"></i>
+        </button>
+        <button onclick="toggleAiChat()" title="Minimizar" style="background: transparent; color: #94A3B8; padding: 6px;">
+          <i data-lucide="chevron-down" size="20"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <!-- Mensagens inseridas via JS -->
+    </div>
+
+    <div class="chat-quick-replies" id="chatQuickReplies">
+      <!-- Botões de resposta rápida do funil -->
+    </div>
+
+    <form class="chat-input-area" onsubmit="handleChatSubmit(event)">
+      <input 
+        type="text" 
+        id="chatInput" 
+        class="chat-input" 
+        placeholder="Digite sua resposta..." 
+        autocomplete="off"
+      >
+      <button type="submit" class="chat-send-btn" aria-label="Enviar">
+        <i data-lucide="send" size="18"></i>
+      </button>
+    </form>
+  </div>
+
+  <!-- ========================================================================
+       JAVASCRIPT: CONFIGURAÇÃO, PORTFÓLIO, FUNIL IA & INTEGRAÇÃO CLOUDFLARE
+       ======================================================================== -->
+  <script>
+    /**
+     * 1. CONFIGURAÇÃO CENTRAL DA AGÊNCIA (Equivalente ao js/config.js)
+     */
+    const AGENCY_CONFIG = {
+      name: "APEX DIGITAL",
+      whatsappNumber: "5532999999999", // Substitua pelo seu número comercial com DDI + DDD
+      aiEndpoint: "/api/chat",         // Rota automática da Cloudflare Pages Function
+      projects: [
+        {
+          id: "asher-burguer",
+          title: "Asher Burguer — Delivery & Gestão",
+          niche: "Gastronomia • Hamburguerias • Restaurantes",
+          url: "https://asherburguer.netlify.app/",
+          shortUrl: "asherburguer.netlify.app",
+          accentColor: "#F59E0B",
+          description: "Cardápio digital interativo com adicionais, cálculo automático de entrega, checkout com geração de PIX, impressão de comandas e painel administrativo completo.",
+          tags: ["Cardápio Digital", "PIX Automático", "Painel Admin", "App PWA"],
+          features: [
+            "Cardápio interativo por categorias com montagem de adicionais e observações",
+            "Checkout inteligente com cálculo de taxa de entrega por bairro/região",
+            "Geração automática de pagamento PIX (Copia e Cola + QR Code) sem taxas",
+            "Painel Administrativo completo para gerenciar pedidos, produtos e status da loja",
+            "Impressão térmica de comandas para cozinha e balcão",
+            "Tecnologia PWA instalável direto no celular do cliente"
+          ]
+        },
+        {
+          id: "brava-corte",
+          title: "Brava Corte — Agendamento & Barbearia",
+          niche: "Barbearias • Estética • Clínicas",
+          url: "https://bravacorte.netlify.app/",
+          shortUrl: "bravacorte.netlify.app",
+          accentColor: "#D4AF37",
+          description: "Sistema de agendamento online inteligente por profissional e horário, catálogo de serviços e combos, controle de agenda administrativa e experiência mobile-first.",
+          tags: ["Agenda Online", "Gestão de Equipe", "Mobile-First", "App PWA"],
+          features: [
+            "Agendamento rápido em 3 cliques com escolha de profissional, serviço e horário",
+            "Bloqueio automático de horários ocupados em tempo real",
+            "Catálogo visual de cortes, barbas, combos e planos recorrentes",
+            "Painel administrativo para barbeiros e gestores acompanharem a agenda diária",
+            "Lembretes e confirmação integrada via WhatsApp"
+          ]
+        },
+        {
+          id: "brava-petshop",
+          title: "Brava Petshop — Loja & Banho/Tosa",
+          niche: "Petshops • Clínicas Veterinárias",
+          url: "https://bravapetshop.netlify.app/",
+          shortUrl: "bravapetshop.netlify.app",
+          accentColor: "#10B981",
+          description: "Plataforma híbrida que une e-commerce de produtos pet com agendamento de serviços (banho, tosa e consultas), carrinho integrado e painel de controle.",
+          tags: ["E-commerce Pet", "Agendamento Banho/Tosa", "Carrinho", "Painel Admin"],
+          features: [
+            "Vitrine completa de rações, acessórios e medicamentos com busca instantânea",
+            "Sistema integrado para agendamento de banho, tosa e atendimento veterinário",
+            "Carrinho de compras fluido com checkout rápido e opções de entrega/retirada",
+            "Gestão centralizada de estoque, pedidos e serviços agendados"
+          ]
+        },
+        {
+          id: "asher-motos",
+          title: "Asher Motos — Catálogo Automotivo",
+          niche: "Concessionárias • Lojas de Veículos • Peças",
+          url: "https://ashermotos.netlify.app/",
+          shortUrl: "ashermotos.netlify.app",
+          accentColor: "#38BDF8",
+          description: "Vitrine comercial de alta conversão para veículos e peças, com filtros avançados, galeria de fotos de alta performance, simulação de interesse e captação de leads.",
+          tags: ["Catálogo Veículos", "Filtros Avançados", "Captação de Leads", "Alta Velocidade"],
+          features: [
+            "Catálogo de motocicletas e veículos com filtros por marca, ano, modelo e valor",
+            "Galeria de imagens otimizada para carregamento ultrarrápido no 4G",
+            "Ficha técnica detalhada com botão de simulação de financiamento/proposta",
+            "Painel administrativo para cadastro rápido de novos veículos no estoque"
+          ]
+        }
+      ]
+    };
+
+    /**
+     * 2. RENDERIZAÇÃO DINÂMICA DO PORTFÓLIO
+     */
+    function renderPortfolio() {
+      const grid = document.getElementById("portfolioGrid");
+      if (!grid) return;
+
+      grid.innerHTML = AGENCY_CONFIG.projects.map(project => `
+        <article class="project-card reveal">
+          <div class="mockup-stage">
+            <!-- Browser Desktop Mockup -->
+            <div class="browser-mockup">
+              <div class="browser-topbar">
+                <span class="browser-dot dot-red"></span>
+                <span class="browser-dot dot-yellow"></span>
+                <span class="browser-dot dot-green"></span>
+                <div class="browser-url">https://${project.shortUrl}</div>
+              </div>
+              <div class="browser-screen">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:0.75rem; font-weight:700; color:${project.accentColor};">${project.title.split("—")[0]}</span>
+                  <span style="font-size:0.65rem; background:rgba(16,185,129,0.15); color:#10B981; padding:2px 8px; border-radius:99px;">● Sistema Online</span>
+                </div>
+                <div style="margin: 10px 0;">
+                  <div style="height:10px; width:65%; background:rgba(255,255,255,0.14); border-radius:4px; margin-bottom:6px;"></div>
+                  <div style="height:8px; width:45%; background:rgba(255,255,255,0.08); border-radius:4px;"></div>
+                </div>
+                <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px;">
+                  <div style="height:56px; background:rgba(255,255,255,0.04); border:1px solid rgba(212,175,55,0.2); border-radius:6px; padding:6px;">
+                    <div style="width:18px; height:18px; border-radius:4px; background:${project.accentColor}; opacity:0.8; margin-bottom:6px;"></div>
+                    <div style="height:5px; width:80%; background:rgba(255,255,255,0.2); border-radius:2px;"></div>
+                  </div>
+                  <div style="height:56px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:6px; padding:6px;">
+                    <div style="width:18px; height:18px; border-radius:4px; background:rgba(212,175,55,0.4); margin-bottom:6px;"></div>
+                    <div style="height:5px; width:70%; background:rgba(255,255,255,0.2); border-radius:2px;"></div>
+                  </div>
+                  <div style="height:56px; background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:6px; padding:6px;">
+                    <div style="width:18px; height:18px; border-radius:4px; background:rgba(212,175,55,0.4); margin-bottom:6px;"></div>
+                    <div style="height:5px; width:75%; background:rgba(255,255,255,0.2); border-radius:2px;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile PWA Overlay Mockup -->
+            <div class="phone-mockup">
+              <div class="phone-notch"></div>
+              <div style="height:28px; border-radius:6px; background:linear-gradient(135deg, rgba(212,175,55,0.25), rgba(15,29,54,0.8)); border:1px solid rgba(212,175,55,0.3);"></div>
+              <div style="height:22px; border-radius:5px; background:rgba(255,255,255,0.06);"></div>
+              <div style="height:22px; border-radius:5px; background:rgba(255,255,255,0.06);"></div>
+              <div style="margin-top:auto; height:22px; border-radius:6px 6px 0 0; background:${project.accentColor}; opacity:0.9;"></div>
+            </div>
+          </div>
+
+          <div class="project-body">
+            <div class="project-niche">${project.niche}</div>
+            <h3 class="project-title">${project.title}</h3>
+            <p class="project-desc">${project.description}</p>
+
+            <div class="project-tags">
+              ${project.tags.map(tag => `<span class="tag-pill">${tag}</span>`).join("")}
+            </div>
+
+            <div class="project-actions">
+              <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+                <i data-lucide="external-link" size="16"></i>
+                Testar Sistema ao Vivo
+              </a>
+              <button class="btn btn-outline btn-sm" onclick="openProjectModal('${project.id}')">
+                <i data-lucide="list-checks" size="16"></i>
+                Ver Recursos
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    /**
+     * 3. CONTROLE DOS MODAIS (DETALHES DO PROJETO & CÓDIGO CLOUDFLARE)
+     */
+    function openProjectModal(projectId) {
+      const project = AGENCY_CONFIG.projects.find(p => p.id === projectId);
+      if (!project) return;
+
+      const modalContent = document.getElementById("modalContent");
+      modalContent.innerHTML = `
+        <div class="section-badge" style="margin-bottom: 12px;">${project.niche}</div>
+        <h2 style="font-size: 1.6rem; margin-bottom: 10px;">${project.title}</h2>
+        <p style="color: var(--text-secondary); font-size: 0.95rem;">${project.description}</p>
+        
+        <h4 style="margin-top: 24px; color: var(--gold-light); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em;">
+          Arquitetura & Recursos Inclusos:
+        </h4>
+        <ul class="modal-feature-list">
+          ${project.features.map(f => `
+            <li>
+              <i data-lucide="check-circle-2" size="18"></i>
+              <span>${f}</span>
+            </li>
+          `).join("")}
+        </ul>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="${project.url}" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+            <i data-lucide="external-link" size="18"></i>
+            Abrir Demonstração Agora
+          </a>
+          <button class="btn btn-outline" onclick="closeModal(); openAiChatWithContext('${project.title}')">
+            <i data-lucide="sparkles" size="18"></i>
+            Quero um Sistema Nesse Padrão
+          </button>
+        </div>
+      `;
+
+      showModal();
+      lucide.createIcons();
+    }
+
+    function openCloudflareModal(event) {
+      if (event) event.preventDefault();
+
+      const workerCode = `// Arquivo: functions/api/chat.js (Cloudflare Pages Function)
+export async function onRequestPost(context) {
+  try {
+    const { request, env } = context;
+    const { messages } = await request.json();
+
+    const systemPrompt = \`Você é o Consultor Sênior da APEX DIGITAL, especialista em vendas de sites e sistemas web PWA de alta performance.
+Conduza o visitante por um funil de 4 etapas de forma cordial, objetiva e persuasiva (em Português do Brasil):
+1. Diagnóstico de Nicho: Pergunte qual o segmento da empresa dele.
+2. Demonstração Direcionada: Indique o link clicável do nosso portfólio correspondente:
+   - Alimentação/Delivery: https://asherburguer.netlify.app/
+   - Barbearia/Estética: https://bravacorte.netlify.app/
+   - Petshop/Veterinária: https://bravapetshop.netlify.app/
+   - Loja/Veículos/Catálogo: https://ashermotos.netlify.app/
+3. Escopo Técnico: Pergunte se precisa de PIX automático, painel administrativo, agendamento ou catálogo.
+4. Fechamento: Peça o Nome e WhatsApp para encaminhar o resumo técnico ao engenheiro especialista.\`;
+
+    const response = await env.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+      messages: [
+        { role: 'system', content: systemPrompt },
+        ...messages.slice(-8)
+      ],
+      max_tokens: 450,
+      temperature: 0.6
+    });
+
+    return new Response(JSON.stringify({ reply: response.response }), {
+      headers: { 'Content-Type': 'application/json' }
+    });
+  } catch (err) {
+    return new Response(JSON.stringify({ error: err.message }), { status: 500 });
+  }
+}`;
+
+      const modalContent = document.getElementById("modalContent");
+      modalContent.innerHTML = `
+        <div class="section-badge">Cloudflare Pages + Workers AI</div>
+        <h2 style="font-size: 1.5rem; margin-bottom: 10px;">Backend Serverless do Funil de Vendas</h2>
+        <p style="color: var(--text-secondary); font-size: 0.92rem;">
+          Ao hospedar este site na <strong>Cloudflare Pages</strong>, basta salvar o código abaixo em <code>functions/api/chat.js</code> e adicionar o binding <code>AI</code> nas configurações do projeto.
+        </p>
+        <div class="code-block" id="workerCodeBlock">${escapeHtml(workerCode)}</div>
+        <div style="margin-top: 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <span style="font-size: 0.82rem; color: var(--status-success);">✓ Modelo: @cf/meta/llama-3.1-8b-instruct</span>
+          <button class="btn btn-gold btn-sm" onclick="copyWorkerCode(this)">
+            <i data-lucide="copy" size="16"></i>
+            Copiar Código Cloudflare
+          </button>
+        </div>
+      `;
+
+      showModal();
+      lucide.createIcons();
+    }
+
+    function copyWorkerCode(btn) {
+      const text = document.getElementById("workerCodeBlock").innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const originalHtml = btn.innerHTML;
+        btn.innerHTML = `<i data-lucide="check" size="16"></i> Copiado!`;
+        lucide.createIcons();
+        setTimeout(() => {
+          btn.innerHTML = originalHtml;
+          lucide.createIcons();
+        }, 2200);
+      });
+    }
+
+    function showModal() {
+      const modal = document.getElementById("systemModal");
+      modal.classList.add("active");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("systemModal");
+      modal.classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "systemModal") closeModal();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    /**
+     * 4. ASSISTENTE VIRTUAL IA & FUNIL DE VENDAS (4 ETAPAS + CLOUDFLARE API)
+     */
+    const funnelState = {
+      step: 1,
+      niche: "",
+      recommendedProject: null,
+      scope: "",
+      leadContact: "",
+      history: []
+    };
+
+    function toggleAiChat() {
+      const chatWin = document.getElementById("aiChatWindow");
+      chatWin.classList.toggle("open");
+      if (chatWin.classList.contains("open") && funnelState.history.length === 0) {
+        initChatFunnel();
+      }
+    }
+
+    function openAiChat() {
+      const chatWin = document.getElementById("aiChatWindow");
+      chatWin.classList.add("open");
+      if (funnelState.history.length === 0) {
+        initChatFunnel();
+      }
+      setTimeout(() => document.getElementById("chatInput")?.focus(), 200);
+    }
+
+    function openAiChatWithContext(projectTitle) {
+      openAiChat();
+      processUserMessage(`Gostei do padrão do sistema ${projectTitle} e quero um orçamento.`);
+    }
+
+    function resetChatFunnel() {
+      funnelState.step = 1;
+      funnelState.niche = "";
+      funnelState.recommendedProject = null;
+      funnelState.scope = "";
+      funnelState.leadContact = "";
+      funnelState.history = [];
+      document.getElementById("chatMessages").innerHTML = "";
+      initChatFunnel();
+    }
+
+    function initChatFunnel() {
+      const welcomeMsg = "Olá! Sou o Consultor Virtual da **Apex Digital**. Vou te ajudar a estruturar o sistema ou site ideal para o seu negócio.\n\n**Qual é o segmento da sua empresa hoje?**";
+      appendBotMessage(welcomeMsg);
+      setQuickReplies([
+        "🍔 Alimentação / Delivery",
+        "💈 Barbearia / Estética",
+        "🐾 Petshop / Clínica Vet",
+        "🏍️ Loja / Veículos / Catálogo",
+        "⚙️ Sistema Personalizado"
+      ]);
+    }
+
+    function appendBotMessage(markdownText) {
+      const container = document.getElementById("chatMessages");
+      const div = document.createElement("div");
+      div.className = "msg msg-bot";
+      div.innerHTML = formatChatMarkdown(markdownText);
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+      funnelState.history.push({ role: "assistant", content: markdownText });
+    }
+
+    function appendUserMessage(text) {
+      const container = document.getElementById("chatMessages");
+      const div = document.createElement("div");
+      div.className = "msg msg-user";
+      div.textContent = text;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+      funnelState.history.push({ role: "user", content: text });
+    }
+
+    function setQuickReplies(options) {
+      const box = document.getElementById("chatQuickReplies");
+      if (!options || options.length === 0) {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = options.map(opt => `
+        <button type="button" class="quick-btn" onclick="handleQuickReply('${opt.replace(/'/g, "\\'")}')">
+          ${opt}
+        </button>
+      `).join("");
+    }
+
+    function handleQuickReply(text) {
+      processUserMessage(text);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      processUserMessage(text);
+    }
+
+    async function processUserMessage(userText) {
+      appendUserMessage(userText);
+      setQuickReplies([]);
+
+      // Mostra indicador de digitação
+      const container = document.getElementById("chatMessages");
+      const typingDiv = document.createElement("div");
+      typingDiv.className = "msg msg-bot";
+      typingDiv.id = "typingBubble";
+      typingDiv.innerHTML = `<div class="typing-indicator"><span></span><span></span><span></span></div>`;
+      container.appendChild(typingDiv);
+      container.scrollTop = container.scrollHeight;
+
+      try {
+        // Tenta conectar na Cloudflare Pages Function (/api/chat)
+        const response = await fetch(AGENCY_CONFIG.aiEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ messages: funnelState.history })
+        });
+
+        if (response.ok) {
+          const data = await response.json();
+          if (data && data.reply) {
+            document.getElementById("typingBubble")?.remove();
+            appendBotMessage(data.reply);
+            updateContextualQuickReplies(userText);
+            return;
+          }
+        }
+        throw new Error("Modo local / fallback ativo");
+      } catch (err) {
+        // Fallback inteligente local que executa o funil de 4 etapas com precisão
+        setTimeout(() => {
+          document.getElementById("typingBubble")?.remove();
+          runLocalSalesFunnel(userText);
+        }, 650);
+      }
+    }
+
+    function updateContextualQuickReplies(lastText) {
+      const lower = lastText.toLowerCase();
+      if (funnelState.step === 1) {
+        funnelState.step = 2;
+        setQuickReplies(["💳 Quero PIX + Painel Admin", "📅 Preciso de Agendamento", "📦 Catálogo Completo"]);
+      } else if (funnelState.step === 2) {
+        funnelState.step = 3;
+        setQuickReplies(["🚀 Sistema Completo (PWA)", "🌐 Catálogo / Agendamento"]);
+      }
+    }
+
+    function runLocalSalesFunnel(userText) {
+      const lower = userText.toLowerCase();
+
+      // ETAPA 1 -> ETAPA 2: Diagnóstico de Nicho e Recomendação de Demo Real
+      if (funnelState.step === 1) {
+        funnelState.niche = userText;
+        funnelState.step = 2;
+
+        let demo = AGENCY_CONFIG.projects[0]; // default Asher Burguer
+        if (lower.includes("barb") || lower.includes("estét") || lower.includes("corte") || lower.includes("clínic")) {
+          demo = AGENCY_CONFIG.projects[1]; // Brava Corte
+        } else if (lower.includes("pet") || lower.includes("banho") || lower.includes("vet")) {
+          demo = AGENCY_CONFIG.projects[2]; // Brava Petshop
+        } else if (lower.includes("moto") || lower.includes("veíc") || lower.includes("loja") || lower.includes("catál")) {
+          demo = AGENCY_CONFIG.projects[3]; // Asher Motos
+        }
+
+        funnelState.recommendedProject = demo;
+
+        const reply = `Excelente! Para o segmento de **${userText}**, desenvolvemos sistemas ultra-rápidos com painel administrativo e app instalável.\n\nVeja este sistema real que construímos nesse padrão:\n👉 **[Testar ${demo.title}](${demo.url})**\n\nPara montarmos o escopo ideal para você, quais recursos são indispensáveis no seu projeto?`;
+        appendBotMessage(reply);
+        setQuickReplies([
+          "💳 Checkout com PIX + Painel Admin",
+          "📅 Agendamento Online Inteligente",
+          "📱 Catálogo + App Instalável (PWA)",
+          "🔥 Quero Todos os Recursos"
+        ]);
+        return;
+      }
+
+      // ETAPA 2 -> ETAPA 3: Levantamento de Escopo e Complexidade
+      if (funnelState.step === 2) {
+        funnelState.scope = userText;
+        funnelState.step = 3;
+
+        const reply = `Perfeito! Anotei aqui: **${userText}**.\n\nCom base nisso, recomendamos nossa arquitetura **Sistema Web Completo + PWA** (hospedado na Cloudflare, zero taxas sobre vendas e 100% personalizado com a sua marca).\n\nPara eu gerar o **Resumo Técnico da Proposta** e conectar você diretamente com nosso engenheiro especialista, qual é o seu **Nome e WhatsApp**?`;
+        appendBotMessage(reply);
+        setQuickReplies([]);
+        return;
+      }
+
+      // ETAPA 3 -> ETAPA 4: Captura de Lead e Link Direto para WhatsApp
+      if (funnelState.step === 3) {
+        funnelState.leadContact = userText;
+        funnelState.step = 4;
+
+        const demoName = funnelState.recommendedProject ? funnelState.recommendedProject.title : "Sistema Sob Medida";
+        const summaryText = encodeURIComponent(
+          `Olá! Fiz a simulação no site da *${AGENCY_CONFIG.name}*.\n\n` +
+          `• *Cliente:* ${funnelState.leadContact}\n` +
+          `• *Segmento:* ${funnelState.niche}\n` +
+          `• *Base de Referência:* ${demoName}\n` +
+          `• *Recursos Desejados:* ${funnelState.scope}\n\n` +
+          `Gostaria de receber a proposta técnica!`
+        );
+
+        const waUrl = `https://wa.me/${AGENCY_CONFIG.whatsappNumber}?text=${summaryText}`;
+
+        const reply = `Tudo pronto! Seu diagnóstico técnico foi gerado com sucesso:\n\n` +
+          `✅ **Segmento:** ${funnelState.niche}\n` +
+          `✅ **Escopo:** ${funnelState.scope}\n` +
+          `✅ **Contato:** ${funnelState.leadContact}\n\n` +
+          `Clique abaixo para enviar esse resumo diretamente ao nosso especialista no WhatsApp e iniciar seu projeto:\n\n` +
+          `📲 **[Enviar Proposta no WhatsApp Agora](${waUrl})**`;
+
+        appendBotMessage(reply);
+        setQuickReplies(["🔄 Fazer Nova Simulação"]);
+        return;
+      }
+
+      // Reinício se clicar após finalizar
+      if (lower.includes("nova simulação")) {
+        resetChatFunnel();
+      } else {
+        appendBotMessage("Sua proposta já está estruturada! Se quiser ajustar algum detalhe ou iniciar uma nova simulação, clique no botão abaixo.");
+        setQuickReplies(["🔄 Fazer Nova Simulação"]);
+      }
+    }
+
+    function formatChatMarkdown(text) {
+      let html = escapeHtml(text);
+      // Links [Texto](URL) -> abre em nova aba
+      html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+      // Negrito **texto**
+      html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      // Quebras de linha
+      html = html.replace(/\n/g, '<br>');
+      return html;
+    }
+
+    /**
+     * 5. ANIMAÇÕES DE SCROLL (IntersectionObserver) & INICIALIZAÇÃO
+     */
+    document.addEventListener("DOMContentLoaded", () => {
+      renderPortfolio();
+      lucide.createIcons();
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
